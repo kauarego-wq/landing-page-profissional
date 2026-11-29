@@ -1,0 +1,104 @@
+/* ---------- Cores e medidas (variáveis) ---------- */
+:root {
+  --tinta: #14213d;
+  --texto: #1f2937;
+  --fundo: #f5f7fa;
+  --fundo-claro: #e6ecf2;
+  --branco: #ffffff;
+  --verde: #0f8b8d;
+  --amarelo: #f5b83d;
+  --borda: #c5cfda;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--fundo);
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a { color: var(--verde); }
+a:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+h1, h2, h3 { color: var(--tinta); line-height: 1.2; margin: 0 0 0.75rem; }
+h1 { font-size: clamp(2rem, 7vw, 3.25rem); }
+h2 { font-size: clamp(1.5rem, 5vw, 2rem); }
+ul, ol { padding: 0; margin: 0; list-style: none; }
+
+.container { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+.texto-estreito { max-width: 720px; }
+.secao { padding: 3.5rem 0; }
+.secao-clara { background: var(--fundo-claro); }
+
+/* ---------- Cabeçalho ---------- */
+.cabecalho { position: sticky; top: 0; z-index: 10; background: var(--tinta); }
+.cabecalho-conteudo {
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 0.5rem 1.5rem; padding-top: 0.75rem; padding-bottom: 0.75rem;
+}
+.logo { color: var(--branco); font-weight: 700; text-decoration: none; }
+.menu { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.menu a { color: var(--branco); text-decoration: none; font-size: 0.95rem; }
+.menu a:hover { color: var(--amarelo); }
+
+/* ---------- Início ---------- */
+.inicio { background: var(--tinta); color: var(--branco); padding: 3rem 0 4rem; }
+.inicio h1 { color: var(--branco); }
+.inicio-conteudo { display: grid; gap: 2rem; align-items: center; }
+.titulo-profissional { color: var(--amarelo); font-weight: 700; font-size: 1.25rem; margin: 0 0 0.5rem; }
+.foto { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; border: 4px solid var(--amarelo); margin: 0 auto; }
+.botoes { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.botao { display: inline-block; padding: 0.75rem 1.25rem; border-radius: 8px; font-weight: 700; text-decoration: none; }
+.botao-principal { background: var(--amarelo); color: var(--tinta); }
+.botao-secundario { border: 2px solid var(--branco); color: var(--branco); }
+.botao:hover { opacity: 0.88; }
+
+/* ---------- Cards e grades ---------- */
+/* min(100%, 240px) evita que o card passe da largura da tela no celular */
+.grade { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.grade-projetos { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+.card { background: var(--branco); border: 1px solid var(--borda); border-radius: 10px; padding: 1.25rem; }
+.card h3 { font-size: 1.15rem; }
+.card p { margin: 0; }
+
+.etiquetas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.etiquetas li { background: var(--fundo-claro); border-radius: 999px; padding: 0.2rem 0.75rem; font-size: 0.875rem; }
+
+/* ---------- Projetos ---------- */
+.card-projeto { padding: 0; overflow: hidden; }
+.card-projeto img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--borda); }
+.card-projeto-corpo { padding: 1.25rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1rem; font-weight: 700; }
+
+/* ---------- Trajetória ---------- */
+.linha-do-tempo { border-left: 3px solid var(--verde); margin-left: 0.5rem; }
+.linha-do-tempo li { position: relative; padding: 0 0 1.75rem 1.5rem; }
+.linha-do-tempo li::before {
+  content: ''; position: absolute; left: -0.6rem; top: 0.35rem;
+  width: 1rem; height: 1rem; border-radius: 50%; background: var(--amarelo); border: 3px solid var(--tinta);
+}
+.periodo { font-weight: 700; color: var(--verde); }
+.linha-do-tempo h3 { font-size: 1.1rem; margin-bottom: 0.25rem; }
+.linha-do-tempo p { margin: 0; }
+
+/* ---------- Contato e rodapé ---------- */
+.lista-contatos li { padding: 0.35rem 0; overflow-wrap: anywhere; }
+.rodape { background: var(--tinta); color: var(--branco); padding: 1.5rem 0; text-align: center; }
+.rodape p { margin: 0; }
+
+/* ---------- Telas maiores ---------- */
+@media (min-width: 760px) {
+  .inicio-conteudo { grid-template-columns: 1.4fr 1fr; }
+  .foto { width: 300px; height: 300px; }
+  .secao { padding: 4.5rem 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
