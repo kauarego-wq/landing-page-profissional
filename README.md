@@ -2,7 +2,7 @@
 
 Landing page profissional feita em **React + Vite** para a disciplina de Programação para Internet (IFRN, Campus Pau dos Ferros).
 
-**Página publicada:** COLE AQUI O LINK DA VERCEL
+**Página publicada:** (https://vercel.com/kaua-fc5b/landing-page-profissional)
 
 ![Print da página](print.png)
 
